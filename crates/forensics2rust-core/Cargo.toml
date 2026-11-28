@@ -6,6 +6,7 @@ rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
 repository.workspace = true
+publish = false
 description = "Core forensic source models, diagnostics, 45-tool catalog, Windows binary/timestamp/SID/GUID/UTF-16LE decoders, and guap-table query helpers for forensics2rust"
 
 [dependencies]

@@ -1,3 +1,5 @@
+#![deny(unsafe_code)]
+
 #[forbid(unsafe_code)]
 pub mod ese;
 #[forbid(unsafe_code)]

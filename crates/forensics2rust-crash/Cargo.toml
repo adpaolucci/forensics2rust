@@ -6,6 +6,7 @@ rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
 repository.workspace = true
+publish = false
 description = "3 read-only pure-Rust Minidump (MDMP) and Windows Error Reporting (Report.wer) crash analysis tools"
 
 [dependencies]

@@ -8,7 +8,8 @@
   "binaries": [
     "forensics2rust",
     "forensics2rust-win32",
-    "forensics2rust-iced"
+    "forensics2rust-iced",
+    "forensics2rust-mcp"
   ],
   "requestFramePermissions": [],
   "majorCapabilities": [

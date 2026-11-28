@@ -6,6 +6,7 @@ rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
 repository.workspace = true
+publish = false
 description = "14 read-only Windows execution, JumpList, ShellBags, USB, and VSS DFIR artifact tools"
 
 [dependencies]

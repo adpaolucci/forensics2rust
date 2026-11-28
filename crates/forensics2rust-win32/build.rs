@@ -19,13 +19,9 @@ fn main() {
     if target_env == "msvc" {
         #[cfg(windows)]
         {
-            let icon_rc = manifest_dir.join("icon.rc");
-            let app_ico = manifest_dir.join("app.ico");
-            if icon_rc.is_file() && app_ico.is_file() {
-                embed_resource::compile("icon.rc", embed_resource::NONE)
-                    .manifest_optional()
-                    .unwrap();
-            }
+            embed_resource::compile("icon.rc", embed_resource::NONE)
+                .manifest_optional()
+                .unwrap();
         }
         let manifest = manifest_dir.join("app.manifest");
         println!("cargo:rustc-link-arg=/MANIFEST:EMBED");

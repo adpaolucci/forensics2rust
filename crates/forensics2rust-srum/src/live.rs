@@ -63,6 +63,7 @@ mod win_impl {
     struct TokenHandleGuard(HANDLE);
 
     impl Drop for TokenHandleGuard {
+        #[allow(unsafe_code)]
         fn drop(&mut self) {
             if !self.0.is_invalid() {
                 // SAFETY: `self.0` is a valid process token handle obtained from `OpenProcessToken`
@@ -74,6 +75,7 @@ mod win_impl {
         }
     }
 
+    #[allow(unsafe_code)]
     pub fn try_enable_backup_privilege() -> bool {
         let mut raw_token = HANDLE::default();
         // SAFETY: `GetCurrentProcess()` returns a pseudo-handle valid for the current process,

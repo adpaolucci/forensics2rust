@@ -1,3 +1,5 @@
+#![deny(unsafe_code)]
+
 use std::sync::Arc;
 
 use forensics2rust_core::{ForensicSource, ToolCategory, ToolDescriptor, tools_by_category};

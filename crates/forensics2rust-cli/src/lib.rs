@@ -162,6 +162,10 @@ pub struct Cli {
     #[arg(long, global = true)]
     pub offset: Option<usize>,
 
+    /// Enforce DryRunOnly policy mode for MCP invocations (takes precedence over --allow-mutating)
+    #[arg(long, global = true)]
+    pub dry_run_only: bool,
+
     #[command(subcommand)]
     pub command: Option<Commands>,
 }
@@ -197,6 +201,12 @@ pub enum Commands {
         /// Print all 45 MCP tool schemas as JSON and exit
         #[arg(long)]
         tools: bool,
+        /// Policy mode parity flag (all 45 forensics2rust tools are strictly read-only)
+        #[arg(long)]
+        allow_mutating: bool,
+        /// Enforce DryRunOnly policy mode (takes precedence over --allow-mutating)
+        #[arg(long)]
+        dry_run_only: bool,
     },
     /// Launch the native Win32 (forensics2rust-win32) or Iced (forensics2rust-iced) GUI
     Gui {
@@ -468,14 +478,19 @@ pub fn run_cli_with_writer<W: Write>(cli: &Cli, out: &mut W) -> Result<()> {
         Some(Commands::Diag { json }) => run_diag(cli, *json, out),
         Some(Commands::Export(args)) => run_export_command(cli, args, out),
         Some(Commands::Diff(args)) => run_diff_command(cli, args, out),
-        Some(Commands::Mcp { tools }) => {
+        Some(Commands::Mcp {
+            tools,
+            allow_mutating,
+            dry_run_only,
+        }) => {
             let source = effective_source(cli.source.as_ref(), None);
+            let policy = PolicyMode::from_flags(*allow_mutating, cli.dry_run_only || *dry_run_only);
             if *tools {
-                let json = tools_manifest_json(PolicyMode::ReadOnlyOnly, source)?;
+                let json = tools_manifest_json(policy, source)?;
                 writeln!(out, "{json}")?;
                 Ok(())
             } else {
-                serve_stdio(PolicyMode::ReadOnlyOnly, source)
+                serve_stdio(policy, source)
             }
         }
         Some(Commands::Gui { iced, tool, light }) => launch_gui(*iced, cli.source.as_deref(), tool.as_deref(), *light),
@@ -1244,5 +1259,13 @@ mod tests {
         run_cli_with_writer(&mcp_cli, &mut mcp_buf).unwrap();
         let tools: Vec<serde_json::Value> = serde_json::from_slice(&mcp_buf).unwrap();
         assert_eq!(tools.len(), 45);
+
+        let mcp_dry_cli =
+            Cli::try_parse_from(["forensics2rust", "--dry-run-only", "mcp", "--allow-mutating", "--tools"]).unwrap();
+        assert!(mcp_dry_cli.dry_run_only);
+        let mut mcp_dry_buf = Vec::new();
+        run_cli_with_writer(&mcp_dry_cli, &mut mcp_dry_buf).unwrap();
+        let dry_tools: Vec<serde_json::Value> = serde_json::from_slice(&mcp_dry_buf).unwrap();
+        assert_eq!(dry_tools.len(), 45);
     }
 }

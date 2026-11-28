@@ -6,6 +6,7 @@ rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
 repository.workspace = true
+publish = false
 description = "Unified CLI binary (forensics2rust) for all 45 read-only DFIR tools, exports, MCP server, and GUI launcher"
 
 [[bin]]

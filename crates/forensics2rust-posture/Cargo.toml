@@ -6,6 +6,7 @@ rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
 repository.workspace = true
+publish = false
 description = "4 read-only Windows Update, Defender, and SecurityCenter2 posture tools"
 
 [dependencies]

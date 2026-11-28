@@ -148,6 +148,7 @@ mod imp {
             Self { handle, owned: false }
         }
 
+        #[allow(unsafe_code)]
         fn open(parent: HKEY, subkey: &str, sam: REG_SAM_FLAGS) -> Result<Self, WIN32_ERROR> {
             let mut wide: Vec<u16> = subkey.encode_utf16().collect();
             wide.push(0);
@@ -165,6 +166,7 @@ mod imp {
     }
 
     impl Drop for SafeRegKey {
+        #[allow(unsafe_code)]
         fn drop(&mut self) {
             if self.owned && !self.handle.is_invalid() {
                 unsafe {
@@ -198,6 +200,7 @@ mod imp {
         values: Vec<LiveRegistryValue>,
     }
 
+    #[allow(unsafe_code)]
     fn read_key_info_and_values(key: &SafeRegKey) -> Result<KeyInfoAndValues, WIN32_ERROR> {
         let mut subkey_count: u32 = 0;
         let mut max_subkey_len: u32 = 0;
@@ -297,6 +300,7 @@ mod imp {
         })
     }
 
+    #[allow(unsafe_code)]
     fn enum_subkey_names(key: &SafeRegKey, initial_cap: usize) -> Vec<String> {
         let mut names = Vec::new();
         let mut name_buf = vec![0u16; initial_cap.max(256)];

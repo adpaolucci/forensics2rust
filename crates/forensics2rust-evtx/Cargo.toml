@@ -6,6 +6,7 @@ rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
 repository.workspace = true
+publish = false
 description = "14 read-only Windows Event Log (EVTX) DFIR tools and pure-Rust [MS-EVEN6] parser"
 
 [dependencies]

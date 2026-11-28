@@ -868,6 +868,7 @@ mod imp {
     struct SafeHandle(HANDLE);
 
     impl Drop for SafeHandle {
+        #[allow(unsafe_code)]
         fn drop(&mut self) {
             if !self.0.is_invalid() {
                 unsafe {
@@ -878,6 +879,7 @@ mod imp {
     }
 
     /// Checks whether the current process token is elevated (Administrator).
+    #[allow(unsafe_code)]
     pub fn is_process_elevated() -> bool {
         let mut token = HANDLE::default();
         let opened = unsafe { OpenProcessToken(GetCurrentProcess(), TOKEN_QUERY, &mut token) };
@@ -899,6 +901,7 @@ mod imp {
         ok.is_ok() && elev.TokenIsElevated != 0
     }
 
+    #[allow(unsafe_code)]
     fn resolve_process_name(pid: u32, cache: &mut HashMap<u32, String>) -> String {
         if let Some(cached) = cache.get(&pid) {
             return cached.clone();
@@ -927,6 +930,7 @@ mod imp {
         resolved
     }
 
+    #[allow(unsafe_code)]
     fn init_trace_properties(buf: &mut [u64], session_name_wide: &[u16]) {
         buf.fill(0);
         let total_bytes = std::mem::size_of_val(buf);
@@ -958,6 +962,7 @@ mod imp {
     }
 
     impl EtwSessionGuard {
+        #[allow(unsafe_code)]
         fn stop_session(&mut self) {
             if !self.stopped.swap(true, Ordering::AcqRel) && self.session_handle.Value != 0 {
                 let props_ptr = self.props_buf.as_mut_ptr().cast::<EVENT_TRACE_PROPERTIES>();
@@ -996,6 +1001,7 @@ mod imp {
         stop_props_buf: Vec<u64>,
     }
 
+    #[allow(unsafe_code)]
     unsafe extern "system" fn on_event_record(event_record: *mut EVENT_RECORD) {
         if event_record.is_null() {
             return;
@@ -1101,6 +1107,7 @@ mod imp {
         }
     }
 
+    #[allow(unsafe_code)]
     pub fn watch_live_registry(options: &WatchOptions) -> Result<Vec<RegistryWatchEvent>, ForensicError> {
         let session_str = format!("forensics2rust-regwatch-{}", std::process::id());
         let mut session_name: Vec<u16> = session_str.encode_utf16().collect();

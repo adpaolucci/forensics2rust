@@ -1292,6 +1292,7 @@ name = "forensics2rust-mcp"
 version = "0.1.0"
 dependencies = [
  "anyhow",
+ "clap",
  "forensics2rust-artifacts",
  "forensics2rust-core",
  "forensics2rust-crash",
@@ -1306,6 +1307,7 @@ dependencies = [
  "tempfile",
  "thiserror 2.0.21",
  "tracing",
+ "tracing-subscriber",
 ]
 
 [[package]]

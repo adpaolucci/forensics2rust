@@ -6,6 +6,7 @@ rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
 repository.workspace = true
+publish = false
 description = "Native zero-GPU Win32 virtual-list DFIR desktop console (forensics2rust-win32) via guap-gui-win32"
 
 [[bin]]
