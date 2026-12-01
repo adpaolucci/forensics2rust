@@ -6,8 +6,8 @@ use std::sync::Arc;
 
 use clap::Parser;
 use forensics2rust_core::{FORENSIC_TOOL_CATALOG, ForensicSource, init_logging};
-use guap_gui_iced::{IcedSuiteConfig, run_iced_suite};
-use guap_table::TableProvider;
+use guap_gui_iced::{IcedSuiteConfig, run_iced_cockpit, run_iced_suite};
+use guap_table::{GuapShellMode, TableProvider, TableProvidersWorkbenchHost, UiPolicyPosture};
 
 #[derive(Debug, Parser)]
 #[command(
@@ -31,6 +31,10 @@ struct IcedArgs {
     /// Start in light mode
     #[arg(long)]
     light: bool,
+
+    /// Launch unified 5-zone Standalone Cockpit UI
+    #[arg(long)]
+    cockpit: bool,
 
     /// Default directory for exports
     #[arg(long, value_name = "DIR")]
@@ -163,6 +167,20 @@ fn main() -> anyhow::Result<()> {
     let source = ForensicSource::from_optional_path(args.source.or(args.path));
     let mut providers = collect_all_providers(&source);
     prioritize_initial_tool(&mut providers, args.tool.as_deref());
+    if args.cockpit {
+        let host = TableProvidersWorkbenchHost::new(
+            "forensics2rust",
+            "forensics2rust — Strictly Read-Only Windows DFIR Suite",
+            UiPolicyPosture::ReadOnlyOnly,
+            providers,
+        );
+        return run_iced_cockpit(
+            host,
+            GuapShellMode::StandaloneSuite,
+            "Forensics2Rust — 5-Zone DFIR Cockpit (Iced)",
+        )
+        .map_err(|e| anyhow::anyhow!("Iced GUI error: {e}"));
+    }
     let cfg = default_suite_config(!args.light);
     run_iced_suite(cfg, providers).map_err(|e| anyhow::anyhow!("Iced GUI error: {e}"))
 }
@@ -457,5 +475,21 @@ mod tests {
         let _ = grid.update(DataGridMessage::SetPage(0));
         let _ = grid.update(DataGridMessage::Export(ExportFormat::Json));
         assert!(grid.last_export_manifest().is_some());
+    }
+
+    #[test]
+    fn cockpit_host_enforces_locked_readonly_posture_offline() {
+        let dir = create_synthetic_dir();
+        let source = ForensicSource::OfflinePath(dir.path().to_path_buf());
+        let host = TableProvidersWorkbenchHost::new(
+            "forensics2rust",
+            "forensics2rust — Strictly Read-Only Windows DFIR Suite",
+            UiPolicyPosture::ReadOnlyOnly,
+            collect_all_providers(&source),
+        );
+        let app = guap_gui_iced::IcedCockpitApp::new(host, GuapShellMode::StandaloneSuite);
+        assert!(!app.state().ai_drawer_open);
+        assert!(app.state().locked_readonly);
+        assert_eq!(app.state().effective_policy(), UiPolicyPosture::ReadOnlyOnly);
     }
 }
