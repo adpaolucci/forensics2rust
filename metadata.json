@@ -20,231 +20,782 @@
     "CSV/TSV/JSON/JSONL/HTML/Markdown exports with SHA-256/512 Merkle chain-of-custody"
   ],
   "mcp_tools_count": 45,
+  "target_mode": "dual",
+  "supported_os": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "requires_elevation_live": true,
+  "offline_args": [
+    "--source"
+  ],
+  "unavailable_reason_offline": null,
   "tools": [
     {
       "id": "artifacts.activity",
       "readOnly": true,
-      "summary": "Cross-artifact forensic activity timeline correlating Prefetch, Registry, EVTX, Recent, and JumpLists"
+      "summary": "Cross-artifact forensic activity timeline correlating Prefetch, Registry, EVTX, Recent, and JumpLists",
+      "target_mode": "dual",
+      "is_mutating": false,
+      "offline_args": [
+        "--source"
+      ],
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "requires_elevation_live": true,
+      "unavailable_reason_offline": null
     },
     {
       "id": "artifacts.executed",
       "readOnly": true,
-      "summary": "Aggregated execution evidence across UserAssist, Bam/Dam, ShimCache, Amcache, Prefetch, and MUICache"
+      "summary": "Aggregated execution evidence across UserAssist, Bam/Dam, ShimCache, Amcache, Prefetch, and MUICache",
+      "target_mode": "dual",
+      "is_mutating": false,
+      "offline_args": [
+        "--source"
+      ],
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "requires_elevation_live": true,
+      "unavailable_reason_offline": null
     },
     {
       "id": "artifacts.jumplists",
       "readOnly": true,
-      "summary": "Pure-Rust OLE2/CFBF DestList and [MS-SHLLINK] LNK JumpList parser"
+      "summary": "Pure-Rust OLE2/CFBF DestList and [MS-SHLLINK] LNK JumpList parser",
+      "target_mode": "dual",
+      "is_mutating": false,
+      "offline_args": [
+        "--source"
+      ],
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "requires_elevation_live": false,
+      "unavailable_reason_offline": null
     },
     {
       "id": "artifacts.muicache",
       "readOnly": true,
-      "summary": "MuiCache Registry application path and display name parser"
+      "summary": "MuiCache Registry application path and display name parser",
+      "target_mode": "dual",
+      "is_mutating": false,
+      "offline_args": [
+        "--source"
+      ],
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "requires_elevation_live": false,
+      "unavailable_reason_offline": null
     },
     {
       "id": "artifacts.opensave",
       "readOnly": true,
-      "summary": "OpenSavePidlMRU and LastVisitedPidlMRU file dialog PIDL decoder"
+      "summary": "OpenSavePidlMRU and LastVisitedPidlMRU file dialog PIDL decoder",
+      "target_mode": "dual",
+      "is_mutating": false,
+      "offline_args": [
+        "--source"
+      ],
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "requires_elevation_live": false,
+      "unavailable_reason_offline": null
     },
     {
       "id": "artifacts.prefetch",
       "readOnly": true,
-      "summary": "Pure-Rust MAM\\x04 LZ77/XPRESS Huffman and SCCA v17/23/26/30 .pf Prefetch parser"
+      "summary": "Pure-Rust MAM\\x04 LZ77/XPRESS Huffman and SCCA v17/23/26/30 .pf Prefetch parser",
+      "target_mode": "dual",
+      "is_mutating": false,
+      "offline_args": [
+        "--source"
+      ],
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "requires_elevation_live": true,
+      "unavailable_reason_offline": null
     },
     {
       "id": "artifacts.previous",
       "readOnly": true,
-      "summary": "Read-only VSS shadow-volume file browser and safe copy-out restore view"
+      "summary": "Read-only VSS shadow-volume file browser and safe copy-out restore view",
+      "target_mode": "dual",
+      "is_mutating": false,
+      "offline_args": [
+        "--source"
+      ],
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "requires_elevation_live": true,
+      "unavailable_reason_offline": null
     },
     {
       "id": "artifacts.profiles",
       "readOnly": true,
-      "summary": "ProfileList live and offline SOFTWARE hive user profile inventory"
+      "summary": "ProfileList live and offline SOFTWARE hive user profile inventory",
+      "target_mode": "dual",
+      "is_mutating": false,
+      "offline_args": [
+        "--source"
+      ],
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "requires_elevation_live": false,
+      "unavailable_reason_offline": null
     },
     {
       "id": "artifacts.recent",
       "readOnly": true,
-      "summary": "Pure-Rust [MS-SHLLINK] .lnk recent files and target metadata parser"
+      "summary": "Pure-Rust [MS-SHLLINK] .lnk recent files and target metadata parser",
+      "target_mode": "dual",
+      "is_mutating": false,
+      "offline_args": [
+        "--source"
+      ],
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "requires_elevation_live": false,
+      "unavailable_reason_offline": null
     },
     {
       "id": "artifacts.shellbags",
       "readOnly": true,
-      "summary": "UsrClass.dat/NTUSER.DAT BagMRU SHITEMID PIDL folder access parser"
+      "summary": "UsrClass.dat/NTUSER.DAT BagMRU SHITEMID PIDL folder access parser",
+      "target_mode": "dual",
+      "is_mutating": false,
+      "offline_args": [
+        "--source"
+      ],
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "requires_elevation_live": false,
+      "unavailable_reason_offline": null
     },
     {
       "id": "artifacts.usb_devices",
       "readOnly": true,
-      "summary": "USBSTOR, USB, MountedDevices, and SetupAPI USB device inventory"
+      "summary": "USBSTOR, USB, MountedDevices, and SetupAPI USB device inventory",
+      "target_mode": "dual",
+      "is_mutating": false,
+      "offline_args": [
+        "--source"
+      ],
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "requires_elevation_live": true,
+      "unavailable_reason_offline": null
     },
     {
       "id": "artifacts.usb_log",
       "readOnly": true,
-      "summary": "setupapi.dev.log offline parser and live PnP plug/unplug notification view"
+      "summary": "setupapi.dev.log offline parser and live PnP plug/unplug notification view",
+      "target_mode": "dual",
+      "is_mutating": false,
+      "offline_args": [
+        "--source"
+      ],
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "requires_elevation_live": false,
+      "unavailable_reason_offline": null
     },
     {
       "id": "artifacts.userassist",
       "readOnly": true,
-      "summary": "UserAssist ROT13 decoder and 16/72-byte execution counter parser"
+      "summary": "UserAssist ROT13 decoder and 16/72-byte execution counter parser",
+      "target_mode": "dual",
+      "is_mutating": false,
+      "offline_args": [
+        "--source"
+      ],
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "requires_elevation_live": false,
+      "unavailable_reason_offline": null
     },
     {
       "id": "artifacts.vss",
       "readOnly": true,
-      "summary": "Read-only WMI Win32_ShadowCopy/VSS enumeration and offline VSS catalog parser"
+      "summary": "Read-only WMI Win32_ShadowCopy/VSS enumeration and offline VSS catalog parser",
+      "target_mode": "dual",
+      "is_mutating": false,
+      "offline_args": [
+        "--source"
+      ],
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "requires_elevation_live": true,
+      "unavailable_reason_offline": null
     },
     {
       "id": "crash.bsod",
       "readOnly": true,
-      "summary": "Pure-Rust MDMP kernel/BSOD minidump analyzer (SystemInfo, Exception, ModuleList)"
+      "summary": "Pure-Rust MDMP kernel/BSOD minidump analyzer (SystemInfo, Exception, ModuleList)",
+      "target_mode": "dual",
+      "is_mutating": false,
+      "offline_args": [
+        "--source"
+      ],
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "requires_elevation_live": false,
+      "unavailable_reason_offline": null
     },
     {
       "id": "crash.report",
       "readOnly": true,
-      "summary": "User-mode MDMP and PE export / dbghelp crash report viewer (no DLL injection)"
+      "summary": "User-mode MDMP and PE export / dbghelp crash report viewer (no DLL injection)",
+      "target_mode": "dual",
+      "is_mutating": false,
+      "offline_args": [
+        "--source"
+      ],
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "requires_elevation_live": false,
+      "unavailable_reason_offline": null
     },
     {
       "id": "crash.wer",
       "readOnly": true,
-      "summary": "UTF-16LE / UTF-8 Report.wer Windows Error Reporting crash parser"
+      "summary": "UTF-16LE / UTF-8 Report.wer Windows Error Reporting crash parser",
+      "target_mode": "dual",
+      "is_mutating": false,
+      "offline_args": [
+        "--source"
+      ],
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "requires_elevation_live": false,
+      "unavailable_reason_offline": null
     },
     {
       "id": "evtx.all",
       "readOnly": true,
-      "summary": "Full Windows Event Log viewer across .evtx files/directories and live channels"
+      "summary": "Full Windows Event Log viewer across .evtx files/directories and live channels",
+      "target_mode": "dual",
+      "is_mutating": false,
+      "offline_args": [
+        "--source"
+      ],
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "requires_elevation_live": true,
+      "unavailable_reason_offline": null
     },
     {
       "id": "evtx.channels",
       "readOnly": true,
-      "summary": "EVTX channel configuration, file path, size, and enabled status viewer"
+      "summary": "EVTX channel configuration, file path, size, and enabled status viewer",
+      "target_mode": "dual",
+      "is_mutating": false,
+      "offline_args": [
+        "--source"
+      ],
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "requires_elevation_live": false,
+      "unavailable_reason_offline": null
     },
     {
       "id": "evtx.defender",
       "readOnly": true,
-      "summary": "Windows Defender Operational (1006..1015, 1116..1119, 5001..5012) threat/scan log"
+      "summary": "Windows Defender Operational (1006..1015, 1116..1119, 5001..5012) threat/scan log",
+      "target_mode": "dual",
+      "is_mutating": false,
+      "offline_args": [
+        "--source"
+      ],
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "requires_elevation_live": true,
+      "unavailable_reason_offline": null
     },
     {
       "id": "evtx.legacy",
       "readOnly": true,
-      "summary": "Unified flat view across Application, System, and Security Event Logs"
+      "summary": "Unified flat view across Application, System, and Security Event Logs",
+      "target_mode": "dual",
+      "is_mutating": false,
+      "offline_args": [
+        "--source"
+      ],
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "requires_elevation_live": true,
+      "unavailable_reason_offline": null
     },
     {
       "id": "evtx.logon",
       "readOnly": true,
-      "summary": "Security Event Log (4624/4634/4647/4625) logon session correlator"
+      "summary": "Security Event Log (4624/4634/4647/4625) logon session correlator",
+      "target_mode": "dual",
+      "is_mutating": false,
+      "offline_args": [
+        "--source"
+      ],
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "requires_elevation_live": true,
+      "unavailable_reason_offline": null
     },
     {
       "id": "evtx.powershell",
       "readOnly": true,
-      "summary": "PowerShell Operational (4103/4104) and classic (400/600) script audit view"
+      "summary": "PowerShell Operational (4103/4104) and classic (400/600) script audit view",
+      "target_mode": "dual",
+      "is_mutating": false,
+      "offline_args": [
+        "--source"
+      ],
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "requires_elevation_live": true,
+      "unavailable_reason_offline": null
     },
     {
       "id": "evtx.process",
       "readOnly": true,
-      "summary": "Security EID 4688 and Sysmon EID 1 process creation EVTX view"
+      "summary": "Security EID 4688 and Sysmon EID 1 process creation EVTX view",
+      "target_mode": "dual",
+      "is_mutating": false,
+      "offline_args": [
+        "--source"
+      ],
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "requires_elevation_live": true,
+      "unavailable_reason_offline": null
     },
     {
       "id": "evtx.rdp",
       "readOnly": true,
-      "summary": "TerminalServices LSM (21..25) and RCM (1149) RDP session history view"
+      "summary": "TerminalServices LSM (21..25) and RCM (1149) RDP session history view",
+      "target_mode": "dual",
+      "is_mutating": false,
+      "offline_args": [
+        "--source"
+      ],
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "requires_elevation_live": false,
+      "unavailable_reason_offline": null
     },
     {
       "id": "evtx.sources",
       "readOnly": true,
-      "summary": "Event Log publisher and provider DLL metadata viewer"
+      "summary": "Event Log publisher and provider DLL metadata viewer",
+      "target_mode": "dual",
+      "is_mutating": false,
+      "offline_args": [
+        "--source"
+      ],
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "requires_elevation_live": false,
+      "unavailable_reason_offline": null
     },
     {
       "id": "evtx.tasks",
       "readOnly": true,
-      "summary": "Task Scheduler Operational (100..103, 106, 140, 200, 201) execution view"
+      "summary": "Task Scheduler Operational (100..103, 106, 140, 200, 201) execution view",
+      "target_mode": "dual",
+      "is_mutating": false,
+      "offline_args": [
+        "--source"
+      ],
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "requires_elevation_live": false,
+      "unavailable_reason_offline": null
     },
     {
       "id": "evtx.timeline",
       "readOnly": true,
-      "summary": "Cross-channel normalized Windows Event Log forensic timeline"
+      "summary": "Cross-channel normalized Windows Event Log forensic timeline",
+      "target_mode": "dual",
+      "is_mutating": false,
+      "offline_args": [
+        "--source"
+      ],
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "requires_elevation_live": true,
+      "unavailable_reason_offline": null
     },
     {
       "id": "evtx.uptime",
       "readOnly": true,
-      "summary": "System Event Log (6005/6006/6008/6009/1074/41/12/13) boot and shutdown analyzer"
+      "summary": "System Event Log (6005/6006/6008/6009/1074/41/12/13) boot and shutdown analyzer",
+      "target_mode": "dual",
+      "is_mutating": false,
+      "offline_args": [
+        "--source"
+      ],
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "requires_elevation_live": false,
+      "unavailable_reason_offline": null
     },
     {
       "id": "evtx.usb",
       "readOnly": true,
-      "summary": "Kernel-PnP (400..430) and DriverFrameworks (2003..2102) USB/PnP event view"
+      "summary": "Kernel-PnP (400..430) and DriverFrameworks (2003..2102) USB/PnP event view",
+      "target_mode": "dual",
+      "is_mutating": false,
+      "offline_args": [
+        "--source"
+      ],
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "requires_elevation_live": false,
+      "unavailable_reason_offline": null
     },
     {
       "id": "evtx.wifi",
       "readOnly": true,
-      "summary": "WLAN-AutoConfig Operational (8001..8003, 11000..11010) Wi-Fi connection history"
+      "summary": "WLAN-AutoConfig Operational (8001..8003, 11000..11010) Wi-Fi connection history",
+      "target_mode": "dual",
+      "is_mutating": false,
+      "offline_args": [
+        "--source"
+      ],
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "requires_elevation_live": false,
+      "unavailable_reason_offline": null
     },
     {
       "id": "hive.diff",
       "readOnly": true,
-      "summary": "Registry comparison across snapshots, live hives, offline regf files, or VSS"
+      "summary": "Registry comparison across snapshots, live hives, offline regf files, or VSS",
+      "target_mode": "dual",
+      "is_mutating": false,
+      "offline_args": [
+        "--source"
+      ],
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "requires_elevation_live": true,
+      "unavailable_reason_offline": null
     },
     {
       "id": "hive.export",
       "readOnly": true,
-      "summary": "Pure-Rust tolerant regf to .reg (REGEDIT4/5) exporter recovering malformed cells"
+      "summary": "Pure-Rust tolerant regf to .reg (REGEDIT4/5) exporter recovering malformed cells",
+      "target_mode": "dual",
+      "is_mutating": false,
+      "offline_args": [
+        "--source"
+      ],
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "requires_elevation_live": true,
+      "unavailable_reason_offline": null
     },
     {
       "id": "hive.find",
       "readOnly": true,
-      "summary": "Pure-Rust regf deep search by string, hex bytes, timestamp, or value type"
+      "summary": "Pure-Rust regf deep search by string, hex bytes, timestamp, or value type",
+      "target_mode": "dual",
+      "is_mutating": false,
+      "offline_args": [
+        "--source"
+      ],
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "requires_elevation_live": true,
+      "unavailable_reason_offline": null
     },
     {
       "id": "hive.offline",
       "readOnly": true,
-      "summary": "Pure-Rust offline regf/hbin Registry hive key and value browser"
+      "summary": "Pure-Rust offline regf/hbin Registry hive key and value browser",
+      "target_mode": "dual",
+      "is_mutating": false,
+      "offline_args": [
+        "--source"
+      ],
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "requires_elevation_live": false,
+      "unavailable_reason_offline": null
     },
     {
       "id": "hive.scan",
       "readOnly": true,
-      "summary": "Recursive Windows Registry scanner with type, date, length, and regex filters"
+      "summary": "Recursive Windows Registry scanner with type, date, length, and regex filters",
+      "target_mode": "dual",
+      "is_mutating": false,
+      "offline_args": [
+        "--source"
+      ],
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "requires_elevation_live": true,
+      "unavailable_reason_offline": null
     },
     {
       "id": "hive.watch",
       "readOnly": true,
-      "summary": "ETW Microsoft-Windows-Kernel-Registry ({70EB4F03-...}) monitor and .reg trace parser"
+      "summary": "ETW Microsoft-Windows-Kernel-Registry ({70EB4F03-...}) monitor and .reg trace parser",
+      "target_mode": "dual",
+      "is_mutating": false,
+      "offline_args": [
+        "--source"
+      ],
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "requires_elevation_live": true,
+      "unavailable_reason_offline": null
     },
     {
       "id": "posture.defender_status",
       "readOnly": true,
-      "summary": "Windows Defender MSFT_MpComputerStatus/MSFT_MpPreference and Registry posture view"
+      "summary": "Windows Defender MSFT_MpComputerStatus/MSFT_MpPreference and Registry posture view",
+      "target_mode": "dual",
+      "is_mutating": false,
+      "offline_args": [
+        "--source"
+      ],
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "requires_elevation_live": true,
+      "unavailable_reason_offline": null
     },
     {
       "id": "posture.full_updates",
       "readOnly": true,
-      "summary": "USOPrivate\\UpdateStore\\store.db, CBS.log, and DataStore.edb update history"
+      "summary": "USOPrivate\\UpdateStore\\store.db, CBS.log, and DataStore.edb update history",
+      "target_mode": "dual",
+      "is_mutating": false,
+      "offline_args": [
+        "--source"
+      ],
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "requires_elevation_live": true,
+      "unavailable_reason_offline": null
     },
     {
       "id": "posture.security_center",
       "readOnly": true,
-      "summary": "WMI root\\SecurityCenter2 AV/Firewall/AntiSpyware productState bitmask decoder"
+      "summary": "WMI root\\SecurityCenter2 AV/Firewall/AntiSpyware productState bitmask decoder",
+      "target_mode": "dual",
+      "is_mutating": false,
+      "offline_args": [
+        "--source"
+      ],
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "requires_elevation_live": true,
+      "unavailable_reason_offline": null
     },
     {
       "id": "posture.updates",
       "readOnly": true,
-      "summary": "Windows Update Agent COM (IUpdateSearcher) and offline DataStore.edb history view"
+      "summary": "Windows Update Agent COM (IUpdateSearcher) and offline DataStore.edb history view",
+      "target_mode": "dual",
+      "is_mutating": false,
+      "offline_args": [
+        "--source"
+      ],
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "requires_elevation_live": true,
+      "unavailable_reason_offline": null
     },
     {
       "id": "srum.app",
       "readOnly": true,
-      "summary": "SRUM {D10CA2FE-...} Application Resource Usage (CPU cycles, I/O, context switches) view"
+      "summary": "SRUM {D10CA2FE-...} Application Resource Usage (CPU cycles, I/O, context switches) view",
+      "target_mode": "dual",
+      "is_mutating": false,
+      "offline_args": [
+        "--source"
+      ],
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "requires_elevation_live": true,
+      "unavailable_reason_offline": null
     },
     {
       "id": "srum.db",
       "readOnly": true,
-      "summary": "Pure-Rust ESE (0x89ABCDEF) MSysObjects catalog and generic table browser"
+      "summary": "Pure-Rust ESE (0x89ABCDEF) MSysObjects catalog and generic table browser",
+      "target_mode": "dual",
+      "is_mutating": false,
+      "offline_args": [
+        "--source"
+      ],
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "requires_elevation_live": true,
+      "unavailable_reason_offline": null
     },
     {
       "id": "srum.energy",
       "readOnly": true,
-      "summary": "SRUM {FEE4E14F-...} Energy and {DD6636C4-...} Network Connectivity view"
+      "summary": "SRUM {FEE4E14F-...} Energy and {DD6636C4-...} Network Connectivity view",
+      "target_mode": "dual",
+      "is_mutating": false,
+      "offline_args": [
+        "--source"
+      ],
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "requires_elevation_live": true,
+      "unavailable_reason_offline": null
     },
     {
       "id": "srum.net",
       "readOnly": true,
-      "summary": "SRUM {973F5D5C-...} and SruDbIdMapTable per-app/user network usage view"
+      "summary": "SRUM {973F5D5C-...} and SruDbIdMapTable per-app/user network usage view",
+      "target_mode": "dual",
+      "is_mutating": false,
+      "offline_args": [
+        "--source"
+      ],
+      "supported_os": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "requires_elevation_live": true,
+      "unavailable_reason_offline": null
     }
   ]
 }
