@@ -1148,27 +1148,49 @@ fn discovery_header_peek_skips_oversized_pagedump_and_non_mdmp_without_reading_b
     ));
 
     // 2. LiveRootSpec::file(MEMORY.DMP) skips via header peek with Info warning
-    let live_res = discover_from_live_roots(&[LiveRootSpec::file(mem_dmp)], "crash.bsod", is_dmp_file).unwrap();
+    let live_res = discover_from_live_roots(&[LiveRootSpec::file(mem_dmp.clone())], "crash.bsod", is_dmp_file).unwrap();
     assert!(live_res.items.is_empty());
     assert_eq!(live_res.warnings.len(), 1);
     assert_eq!(live_res.warnings[0].severity, WarningSeverity::Info);
+    std::fs::remove_file(&mem_dmp).unwrap();
 
-    // 3. Directory scan skips oversized PAGEDUMP + oversized non-MDMP and still parses valid MDMP
+    // 3. Directory scan skips oversized PAGEDUMP + oversized non-MDMP sequentially (8 GiB peak) and still parses valid MDMP
+    std::fs::write(dir.path().join("valid.dmp"), build_kernel_bsod_x64_mdmp()).unwrap();
+
     let paged32 = dir.path().join("MEMORY32.DMP");
     {
         let mut f = std::fs::File::create(&paged32).unwrap();
         f.write_all(b"PAGEDUMP").unwrap();
         f.set_len(8 * 1024 * 1024 * 1024).unwrap();
     }
+    let dir_provider = CrashBsodProvider::new(ForensicSource::OfflinePath(dir.path().to_path_buf()));
+    let (rows, warnings) = dir_provider.collect_with_diagnostics().unwrap();
+    assert_eq!(rows.len(), 1);
+    assert_eq!(warnings.len(), 1);
+    assert_eq!(warnings[0].severity, WarningSeverity::Info);
+    std::fs::remove_file(&paged32).unwrap();
+
     let garbage_dmp = dir.path().join("huge_blob.dmp");
     {
         let mut f = std::fs::File::create(&garbage_dmp).unwrap();
         f.write_all(b"NOTMDMP!").unwrap();
         f.set_len(8 * 1024 * 1024 * 1024).unwrap();
     }
-    std::fs::write(dir.path().join("valid.dmp"), build_kernel_bsod_x64_mdmp()).unwrap();
+    let (rows, warnings) = dir_provider.collect_with_diagnostics().unwrap();
+    assert_eq!(rows.len(), 1);
+    assert_eq!(warnings.len(), 1);
+    assert_eq!(warnings[0].severity, WarningSeverity::Warn);
+    std::fs::remove_file(&garbage_dmp).unwrap();
 
-    let dir_provider = CrashBsodProvider::new(ForensicSource::OfflinePath(dir.path().to_path_buf()));
+    // 4. Simultaneous multi-file warning aggregation (2 Info + 1 Warn) verified without 24 GiB cluster reservation
+    let mut small_64 = [0u8; 64];
+    small_64[..8].copy_from_slice(b"PAGEDU64");
+    std::fs::write(&mem_dmp, small_64).unwrap();
+    small_64[..8].copy_from_slice(b"PAGEDUMP");
+    std::fs::write(&paged32, small_64).unwrap();
+    small_64[..8].copy_from_slice(b"NOTMDMP!");
+    std::fs::write(&garbage_dmp, small_64).unwrap();
+
     let (rows, warnings) = dir_provider.collect_with_diagnostics().unwrap();
     assert_eq!(rows.len(), 1);
     assert_eq!(warnings.len(), 3);
