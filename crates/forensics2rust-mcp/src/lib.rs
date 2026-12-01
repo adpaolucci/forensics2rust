@@ -272,12 +272,18 @@ impl ActionCommand for ForensicTableAction {
     }
 
     fn input_schema(&self) -> Value {
+        let is_dynamic_srum = self.tool_id == "srum.db";
         let col_ids: Vec<Value> = self
             .schema
             .columns
             .iter()
             .map(|c| Value::String(c.id.clone()))
             .collect();
+        let column_schema = if is_dynamic_srum {
+            json!({ "type": "string" })
+        } else {
+            json!({ "type": "string", "enum": col_ids })
+        };
 
         let mut props = Map::new();
         props.insert(
@@ -303,18 +309,19 @@ impl ActionCommand for ForensicTableAction {
         props.insert(
             "query".to_string(),
             json!({
-                "type": "string",
-                "description": "Alias for GuapQuery filter expression string"
+                "type": ["string", "object"],
+                "description": "Alias for GuapQuery filter expression string or structured FilterExpr object"
             }),
         );
         props.insert(
             "sort".to_string(),
             json!({
+                "type": ["string", "array"],
                 "description": "Sort clauses as [{ column, direction }] array or GuapQuery sort spec (e.g. 'col:desc,-other')",
                 "items": {
                     "type": "object",
                     "properties": {
-                        "column": { "type": "string", "enum": col_ids },
+                        "column": column_schema.clone(),
                         "direction": { "type": "string", "enum": ["asc", "desc"] }
                     },
                     "required": ["column"]
@@ -326,7 +333,7 @@ impl ActionCommand for ForensicTableAction {
             json!({
                 "type": "array",
                 "description": "Optional projected column IDs",
-                "items": { "type": "string", "enum": col_ids }
+                "items": column_schema
             }),
         );
         props.insert(
@@ -1090,5 +1097,141 @@ mod tests {
         assert_eq!(lines[0]["result"], json!({}));
         assert_eq!(lines[1]["id"], Value::Null);
         assert_eq!(lines[1]["result"], json!({}));
+    }
+
+    #[test]
+    fn phase1c_srum_db_omits_static_enum_and_supports_union_sort_and_query_types() {
+        let suite = test_fixtures::SyntheticSuiteDir::create();
+        let registry = build_default_registry();
+
+        let list_resp = registry
+            .handle_jsonrpc_request(&json!({
+                "jsonrpc": "2.0",
+                "id": 100,
+                "method": "tools/list",
+                "params": {}
+            }))
+            .unwrap();
+        let tools = list_resp["result"]["tools"].as_array().unwrap();
+        assert_eq!(tools.len(), 45);
+
+        let srum_db = tools.iter().find(|t| t["name"] == "srum.db").unwrap();
+        let srum_props = &srum_db["inputSchema"]["properties"];
+        assert_eq!(srum_props["query"]["type"], json!(["string", "object"]));
+        assert_eq!(srum_props["sort"]["type"], json!(["string", "array"]));
+        assert!(
+            srum_props["columns"]["items"].get("enum").is_none(),
+            "srum.db columns.items must omit static MSysObjects enum"
+        );
+        assert!(
+            srum_props["sort"]["items"]["properties"]["column"]
+                .get("enum")
+                .is_none(),
+            "srum.db sort.items.properties.column must omit static MSysObjects enum"
+        );
+
+        let evtx_all = tools.iter().find(|t| t["name"] == "evtx.all").unwrap();
+        let evtx_props = &evtx_all["inputSchema"]["properties"];
+        assert_eq!(evtx_props["query"]["type"], json!(["string", "object"]));
+        assert_eq!(evtx_props["sort"]["type"], json!(["string", "array"]));
+        assert!(evtx_props["columns"]["items"]["enum"].is_array());
+        assert!(evtx_props["sort"]["items"]["properties"]["column"]["enum"].is_array());
+
+        // Dynamic table_name + dynamic columns + array sort + structured FilterExpr object query
+        let filter_obj = serde_json::to_value(FilterExpr::IsNotNull {
+            column: "idindex".to_string(),
+        })
+        .unwrap();
+        let dynamic_array_resp = registry
+            .handle_jsonrpc_request(&json!({
+                "jsonrpc": "2.0",
+                "id": 101,
+                "method": "tools/call",
+                "params": {
+                    "name": "srum.db",
+                    "arguments": {
+                        "source_path": suite.srum_path().display().to_string(),
+                        "table_name": "SruDbIdMapTable",
+                        "columns": ["idtype", "idindex", "idblob"],
+                        "sort": [{ "column": "idindex", "direction": "asc" }],
+                        "query": filter_obj
+                    }
+                }
+            }))
+            .unwrap();
+        assert!(
+            dynamic_array_resp["error"].is_null(),
+            "unexpected error: {dynamic_array_resp}"
+        );
+        assert_eq!(dynamic_array_resp["result"]["isError"], json!(false));
+        let array_payload: Value =
+            serde_json::from_str(dynamic_array_resp["result"]["content"][0]["text"].as_str().unwrap()).unwrap();
+        assert_eq!(array_payload["returned_rows"], 1);
+        assert_eq!(array_payload["columns"].as_array().unwrap().len(), 3);
+
+        // Dynamic table_name + string sort + string query
+        let dynamic_str_resp = registry
+            .handle_jsonrpc_request(&json!({
+                "jsonrpc": "2.0",
+                "id": 102,
+                "method": "tools/call",
+                "params": {
+                    "name": "srum.db",
+                    "arguments": {
+                        "source_path": suite.srum_path().display().to_string(),
+                        "table_name": "SruDbIdMapTable",
+                        "columns": ["idindex", "idblob"],
+                        "sort": "idindex:desc",
+                        "query": "idindex >= 1"
+                    }
+                }
+            }))
+            .unwrap();
+        assert!(
+            dynamic_str_resp["error"].is_null(),
+            "unexpected error: {dynamic_str_resp}"
+        );
+        assert_eq!(dynamic_str_resp["result"]["isError"], json!(false));
+        let str_payload: Value =
+            serde_json::from_str(dynamic_str_resp["result"]["content"][0]["text"].as_str().unwrap()).unwrap();
+        assert_eq!(str_payload["returned_rows"], 1);
+    }
+
+    #[test]
+    fn phase1c_schema_validation_rejects_invalid_types_with_minus_32602() {
+        let suite = test_fixtures::SyntheticSuiteDir::create();
+        let registry = build_registry(
+            PolicyMode::ReadOnlyOnly,
+            ForensicSource::OfflinePath(suite.root().to_path_buf()),
+        );
+
+        let invalid_cases = [
+            json!({ "name": "srum.db", "arguments": { "sort": 123 } }),
+            json!({ "name": "srum.db", "arguments": { "sort": [{ "column": 42 }] } }),
+            json!({ "name": "srum.db", "arguments": { "sort": [{ "direction": "asc" }] } }),
+            json!({ "name": "srum.db", "arguments": { "query": 123 } }),
+            json!({ "name": "srum.db", "arguments": { "query": ["not", "an", "object"] } }),
+            json!({ "name": "srum.db", "arguments": { "columns": [123] } }),
+            json!({ "name": "srum.db", "arguments": { "limit": 0 } }),
+            json!({ "name": "srum.db", "arguments": { "offset": -1 } }),
+            json!({ "name": "srum.db", "arguments": { "unknown_arg": true } }),
+            json!({ "name": "evtx.all", "arguments": { "columns": ["no_such_col"] } }),
+        ];
+
+        for (idx, params) in invalid_cases.into_iter().enumerate() {
+            let resp = registry
+                .handle_jsonrpc_request(&json!({
+                    "jsonrpc": "2.0",
+                    "id": 200 + idx,
+                    "method": "tools/call",
+                    "params": params
+                }))
+                .unwrap();
+            assert_eq!(
+                resp["error"]["code"],
+                JsonRpcError::INVALID_PARAMS,
+                "case {idx} should fail with -32602, got: {resp}"
+            );
+        }
     }
 }
