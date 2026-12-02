@@ -14,7 +14,7 @@ Ready-to-submit **WinGet** & **Homebrew** manifests live in [`packaging/`](packa
 1. **`forensics2rust-win32`** (**WinSafe `0.0.29`**) — Native zero-GPU Win32 virtual list console (`LVS_OWNERDATA`, ComCtl v6, Per-Monitor DPI v2) safe over RDP and elevated DFIR triage sessions.
 2. **`forensics2rust-iced`** (**Iced `0.14`**) — Cross-platform retained-mode GUI (`wgpu` + `tiny-skia` CPU fallback) for offline artifact triage on Windows, Linux, and macOS.
 3. **`forensics2rust`** — Unified `clap` CLI exposing all 45 read-only subcommands, `GuapQuery` filtering (`--filter` / `--query`), `diff`, multi-table `export` bundles, and `diag`.
-4. **`forensics2rust-mcp`** — Strictly read-only JSON-RPC 2.0 (`2024-11-05`) `stdio` MCP server exposing all 45 `TableProvider` tools (`readOnlyHint: true`, `destructiveHint: false`).
+4. **`forensics2rust-mcp`** — Strictly read-only JSON-RPC 2.0 (`2024-11-05`) `stdio` MCP server exposing all 45 `TableProvider` tools (`readOnlyHint: true`, `destructiveHint: false`), enforcing pre-execution JSON Schema validation (`-32602` after `-32003` policy checks; dynamic `srum.db` columns and union `query`/`sort` schemas) and advertising `capabilities.experimental.guapRollback = true` while permanently failing `guap/rollback` closed with `-32003` under `ReadOnlyOnly` posture.
 
 ---
 
@@ -33,7 +33,7 @@ Ready-to-submit **WinGet** & **Homebrew** manifests live in [`packaging/`](packa
 
 ## Read-Only Posture & Scope Exclusions
 
-- **Strictly Read-Only DFIR**: All 45 `TableProvider` views and MCP tools are strictly read-only (`readOnlyHint: true`, `destructiveHint: false`). Zero OS state is mutated; `artifacts previous` restores strictly via safe read-only copy-out (`--source`).
+- **Strictly Read-Only DFIR**: All 45 `TableProvider` views and MCP tools are strictly read-only (`readOnlyHint: true`, `destructiveHint: false`). Zero OS state is mutated; `artifacts previous` restores strictly via safe read-only copy-out (`--source`). `forensics2rust-mcp` pins `PolicyMode::ReadOnlyOnly`, enforces pre-execution JSON Schema validation (`-32602`) after `-32003` policy checks (including dynamic `srum.db` columns and `["string", "object"]` `query` / `["string", "array"]` `sort` union schemas), and advertises `capabilities.experimental.guapRollback = true` while failing any `guap/rollback` request closed with `-32003`.
 - **Zero Credential Extraction**: Excludes password recovery, DPAPI/Vault/LSA secret dumping, and browser/mail credential extraction.
 - **Zero DLL Injection / API Hooking**: Uses pure-Rust binary decoders, documented Win32/WMI/COM APIs, and passive ETW (`Microsoft-Windows-Kernel-Registry`).
 - **Modern Artifact Coverage Only**: Excludes retired legacy crash/update stores and non-forensic tools.
